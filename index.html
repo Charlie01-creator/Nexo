@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA | Independent digital design studio</title>
+<meta name="description" content="Nexora Designs creates distinctive websites and digital experiences for businesses.">
+<meta name="theme-color" content="#171717">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#171717;--bg2:#242424;--light:#EAEAEA;--white:#fff;--grey:#A5A5A5;--muted:#777;--border:rgba(255,255,255,.35);--border-dark:rgba(0,0,0,.12);
+--head:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--gutter:clamp(1.1rem,4vw,3rem);--ease:cubic-bezier(.22,.61,.36,1);
+--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--white);font:400 1rem/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3,h4{font-family:var(--head);margin:0;font-weight:400;line-height:1.05}
+h2{font-size:clamp(2rem,1.2rem+4vw,4.5rem);font-weight:300;letter-spacing:-.02em}
+h3{font-size:clamp(1.15rem,1rem+.8vw,1.6rem);font-weight:500}
+p{margin:0 0 1em;max-width:62ch}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.light :focus-visible{outline-color:var(--bg)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:200;background:var(--white);color:var(--bg);padding:.5rem 1rem}
+.wrap{width:min(100% - 2*var(--gutter),88rem);margin-inline:auto}
+.sec{padding-block:clamp(4.5rem,3rem+8vw,10rem);position:relative}
+.light{background:var(--light);color:var(--bg)}.light .muted{color:#55524f}
+.micro{font:500 .75rem/1.3 var(--head);color:var(--grey);letter-spacing:.06em}
+.light .micro{color:#55524f}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.9em 1.6em;border-radius:999px;border:1px solid var(--white);background:var(--white);color:var(--bg);font:500 .95rem var(--head);text-decoration:none;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.btn:hover{background:transparent;color:var(--white)}
+.btn--ghost{background:transparent;color:var(--white);border-color:var(--border)}.btn--ghost:hover{background:var(--white);color:var(--bg)}
+.light .btn{background:var(--bg);color:var(--white);border-color:var(--bg)}.light .btn:hover{background:transparent;color:var(--bg)}
+.light .btn--ghost{background:transparent;color:var(--bg);border-color:var(--border-dark)}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+/* nav */
+.nav{position:fixed;z-index:60;top:.9rem;left:50%;transform:translateX(-50%);width:min(100% - 1.5rem,60rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem .6rem .55rem 1.3rem;border:1px solid var(--border);border-radius:999px;background:rgba(23,23,23,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav__logo{font:500 1.05rem var(--head);letter-spacing:.28em;text-decoration:none}
+.nav__links{display:none;gap:1.4rem;font:500 .9rem var(--head)}
+.nav__links a{text-decoration:none;color:var(--grey);padding:.3rem 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.nav__links a:hover,.nav__links a[aria-current=true]{color:var(--white);border-color:var(--white)}
+.nav .btn{padding:.6em 1.2em;font-size:.85rem}
+.burger{background:none;border:1px solid var(--border);color:var(--white);border-radius:999px;padding:.55em 1em;font:500 .85rem var(--head);cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:55;background:rgba(23,23,23,.96);display:none;padding:6rem var(--gutter) 2rem;flex-direction:column;gap:.4rem}
+.sheet[data-open=true]{display:flex}
+.sheet a{font:300 clamp(2.2rem,10vw,3.5rem)/1.15 var(--head);text-decoration:none}
+@media(min-width:900px){.nav__links{display:flex}.burger{display:none}.sheet{display:none!important}}
+/* hero */
+.hero{min-height:100svh;padding:7rem 0 3rem;position:relative;overflow:hidden;isolation:isolate;
+background:radial-gradient(60% 50% at 70% 25%,#3a3a3a 0,transparent 70%),radial-gradient(50% 60% at 10% 90%,#2c2c2c 0,transparent 70%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background:var(--noise);opacity:.10;mix-blend-mode:overlay;z-index:-1;pointer-events:none}
+.word{font:200 clamp(4rem,2rem+19vw,24rem)/.8;font-family:var(--head);letter-spacing:.06em;margin:0 0 0 -.04em;white-space:nowrap}
+.hero__grid{display:grid;gap:2rem;margin-top:clamp(1.5rem,4vw,3.5rem)}
+.hero__h{font:300 clamp(1.8rem,1.1rem+2.8vw,3.5rem)/1.08 var(--head);max-width:16ch;letter-spacing:-.015em}
+.hero__act{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.frame{position:relative;border:1px solid var(--border);border-radius:1.5rem;overflow:hidden;background:linear-gradient(160deg,#4a4a4a,#1d1d1d 60%,#2e2e2e);aspect-ratio:4/3;display:flex;align-items:flex-end;padding:1rem;filter:grayscale(1)}
+.frame span{font:500 .75rem var(--head);color:var(--grey);max-width:34ch}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.meta div{border:1px solid var(--border);border-radius:1rem;padding:.8rem 1rem;background:rgba(36,36,36,.5)}
+.meta b{display:block;font:500 .95rem var(--head)}
+@media(min-width:960px){.hero__grid{grid-template-columns:5fr 7fr;align-items:end}.frame{aspect-ratio:16/10}}
+/* about */
+.about__h{font-size:clamp(2.2rem,1rem+6.5vw,7rem);font-weight:200;max-width:14ch;letter-spacing:-.03em}
+.cols{display:grid;gap:2rem;margin-top:3rem}
+@media(min-width:860px){.cols{grid-template-columns:repeat(2,1fr)}.cols>*:nth-child(2){margin-top:4rem}}
+/* services */
+.svc{border-top:1px solid var(--border)}.svc:last-child{border-bottom:1px solid var(--border)}
+.svc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.2rem 1fr auto;gap:1rem;align-items:baseline;padding:1.4rem 0}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary h3{font-weight:300;font-size:clamp(1.4rem,1rem+2vw,2.6rem)}
+.svc summary::after{content:"+";font:300 1.8rem var(--head);transition:transform .3s var(--ease)}
+.svc[open] summary::after{transform:rotate(45deg)}
+.svc__body{display:grid;gap:1.5rem;padding:0 0 2rem 3.2rem}
+.svc__body ul{margin:0;padding-left:1.1rem;color:var(--grey)}
+@media(min-width:860px){.svc__body{grid-template-columns:2fr 1fr 1fr}}
+.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:.15em .75em;font:500 .75rem var(--head);color:var(--grey)}
+/* work */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0}
+.filters button{font:500 .85rem var(--head);padding:.5em 1.1em;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--white);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--white);color:var(--bg)}
+.grid{display:grid;gap:1.5rem;grid-template-columns:repeat(12,1fr)}
+.card{grid-column:1/-1;display:grid;gap:.8rem;text-align:left;background:none;border:0;color:inherit;padding:0;cursor:pointer;font:inherit}
+.card__img{overflow:hidden;border-radius:1.25rem;border:1px solid var(--border);aspect-ratio:4/3;background:linear-gradient(150deg,#3b3b3b,#1e1e1e);display:grid;place-items:end start;padding:.9rem;filter:grayscale(1);transition:transform .7s var(--ease)}
+.card__img span{font:500 .72rem var(--head);color:var(--grey)}
+.card:hover .card__img{transform:scale(1.015)}
+.card h3{font-weight:300}
+@media(min-width:760px){.card--s7{grid-column:span 7}.card--s5{grid-column:span 5}.card--s4{grid-column:span 4}.card--s12{grid-column:1/-1}.card--s12 .card__img{aspect-ratio:21/9}.card--s5:nth-child(even){margin-top:3rem}}
+.card--feat .card__img{aspect-ratio:16/9}
+@media(min-width:760px){.card--feat{grid-column:1/-1}.card--feat .card__img{aspect-ratio:21/9}}
+dialog.case{border:0;padding:0;background:var(--bg);color:var(--white);width:100%;max-width:100%;height:100%;max-height:100%}
+dialog.case::backdrop{background:#000}
+.case__in{width:min(100% - 2*var(--gutter),70rem);margin:0 auto;padding:5rem 0 6rem}
+.case dl{display:grid;gap:1.5rem;margin:2.5rem 0}
+.case dt{font:500 .75rem var(--head);letter-spacing:.06em;color:var(--grey);margin-bottom:.3rem}
+.case dd{margin:0}
+.slots{display:grid;gap:1rem;margin:2rem 0}
+@media(min-width:760px){.slots{grid-template-columns:repeat(3,1fr)}.case dl{grid-template-columns:1fr 1fr}}
+.slot{border:1px dashed var(--border);border-radius:1rem;padding:1rem;aspect-ratio:16/10;font:400 .8rem var(--body);color:var(--grey)}
+.xbtn{position:fixed;top:1rem;right:1rem;z-index:5}
+/* process, why, etc */
+.steps{list-style:none;margin:3rem 0 0;padding:0;border-top:1px solid var(--border-dark)}
+.steps li{display:grid;grid-template-columns:3.5rem 1fr;gap:1rem;padding:1.5rem 0;border-bottom:1px solid var(--border-dark)}
+.steps b{font:300 1.6rem var(--head)}
+@media(min-width:860px){.steps li{grid-template-columns:6rem 1fr 1.5fr}}
+.why{display:grid;gap:0;margin-top:3rem}
+.why div{padding:1.4rem 0;border-top:1px solid var(--border)}
+@media(min-width:860px){.why{grid-template-columns:repeat(3,1fr);column-gap:3rem}}
+.panel{border:1px solid var(--border);border-radius:1.25rem;padding:1.5rem}
+.quote{font:300 clamp(1.4rem,1rem+1.6vw,2.4rem)/1.25 var(--head);max-width:30ch}
+.row{display:grid;gap:1.5rem;margin-top:2.5rem}
+@media(min-width:860px){.row{grid-template-columns:repeat(3,1fr)}}
+.price{font:300 1.7rem var(--head);margin:.5rem 0}
+details.faq{border-top:1px solid var(--border-dark);padding:1rem 0}
+details.faq summary{cursor:pointer;font:500 1.1rem var(--head)}
+/* form */
+.form{display:grid;gap:1rem;margin-top:2rem}
+@media(min-width:760px){.form{grid-template-columns:1fr 1fr}.form .full{grid-column:1/-1}}
+.f label{display:block;font:500 .85rem var(--head);margin-bottom:.35rem}
+.f input,.f select,.f textarea{width:100%;font:inherit;color:var(--white);background:var(--bg2);border:1px solid var(--border);border-radius:.8rem;padding:.8rem 1rem}
+.f [aria-invalid=true]{border-color:#fff;outline:1px solid #fff}
+.err{color:#ffd0d0;font-size:.85rem;margin-top:.3rem}
+.hp{position:absolute;left:-9999px}
+#status{margin-top:1rem}
+.fab{position:fixed;right:1rem;bottom:1rem;z-index:50;display:grid;place-items:center;min-width:3.4rem;height:3.4rem;padding:0 1.1rem;border-radius:999px;background:var(--white);color:var(--bg);font:600 .85rem var(--head);text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+footer{border-top:1px solid var(--border);padding:4rem 0 2rem}
+.fcols{display:grid;gap:2rem}@media(min-width:860px){.fcols{grid-template-columns:2fr 1fr 1fr 1fr}}
+footer ul{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.4rem;color:var(--grey)}
+footer .word{font-size:clamp(3rem,1rem+13vw,14rem);margin-top:3rem;color:var(--bg2)}
+[data-r]{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}[data-r].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:1ms!important;animation:none!important}[data-r]{opacity:1;transform:none}}
+@media(scripting:none){[data-r]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#home">Skip to content</a>
+<header>
+  <nav class="nav" aria-label="Primary">
+    <a class="nav__logo" href="#home" id="logo"></a>
+    <div class="nav__links" id="links"></div>
+    <a class="btn" href="#contact" id="navCta"></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </nav>
+  <div class="sheet" id="sheet" aria-label="Mobile menu"></div>
+</header>
+
+<main>
+<section class="hero" id="home" aria-label="Introduction">
+  <div class="wrap">
+    <p class="micro" id="descriptor"></p>
+    <p class="word" id="bigword" aria-hidden="true"></p>
+    <div class="hero__grid">
+      <div>
+        <h1 class="hero__h" id="headline"></h1>
+        <p id="support" style="color:var(--grey);margin-top:1rem"></p>
+        <div class="hero__act"><a class="btn" href="#contact" id="heroCta"></a><a class="btn btn--ghost" href="#work">Explore our work</a></div>
+      </div>
+      <div>
+        <div class="frame" id="heroFrame" role="img" aria-label="Placeholder for cinematic grayscale hero image"><span>Image slot: cinematic grayscale hero image or featured website composition, 2400x1500, WebP</span></div>
+        <div class="meta"><div><span class="micro">Location</span><b id="mLoc"></b></div><div><span class="micro">Discipline</span><b id="mDis"></b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="about" aria-labelledby="aboutH">
+  <div class="wrap">
+    <p class="micro">About Nexora</p>
+    <h2 class="about__h" id="aboutH">More than websites. We create digital experiences.</h2>
+    <div class="cols">
+      <div data-r><p>Nexora is an independent digital design and development studio. We build websites and technology solutions for businesses that want to be remembered, not just listed.</p>
+        <p>Our philosophy is simple: design decisions should have reasons, and every page should earn its place.</p></div>
+      <div data-r><p>We choose technology to suit the job, not the other way around, and we keep the work fast, accessible and maintainable.</p>
+        <p>We commit to clear scope, honest timelines and communication you can rely on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services" aria-labelledby="svcH"><div class="wrap">
+  <p class="micro">Services</p><h2 id="svcH">What we make.</h2>
+  <div id="svcList" style="margin-top:3rem"></div>
+</div></section>
+
+<section class="sec light" id="work" aria-labelledby="workH"><div class="wrap">
+  <p class="micro">Selected work</p><h2 id="workH">Projects and concepts.</h2>
+  <p class="muted" id="workNote" style="margin-top:1rem"></p>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section class="sec" id="process" aria-labelledby="procH"><div class="wrap">
+  <p class="micro">Our process</p><h2 id="procH">From first call to launch.</h2>
+  <ol class="steps" id="steps" style="border-color:var(--border)"></ol>
+</div></section>
+
+<section class="sec light" id="why" aria-labelledby="whyH"><div class="wrap">
+  <p class="micro">Why Nexora</p><h2 id="whyH">How we work.</h2>
+  <div class="why" id="whyList"></div>
+</div></section>
+
+<section class="sec" id="testimonials" aria-labelledby="tH"><div class="wrap">
+  <p class="micro">Client feedback</p><h2 id="tH">In their words.</h2>
+  <div class="row" id="tList"></div>
+</div></section>
+
+<section class="sec light" id="team" aria-labelledby="teamH"><div class="wrap">
+  <p class="micro">Team</p><h2 id="teamH">The people behind the work.</h2>
+  <div class="row" id="teamList"></div>
+</div></section>
+
+<section class="sec" id="pricing" aria-labelledby="priceH"><div class="wrap">
+  <p class="micro">Pricing</p><h2 id="priceH">Clear starting points.</h2>
+  <p style="color:var(--grey);margin-top:1rem" id="pNote"></p>
+  <div class="row" id="pList"></div>
+  <p style="margin-top:2rem"><a class="btn" href="#contact" data-svc="custom">Request a custom quotation</a></p>
+</div></section>
+
+<section class="sec light" id="faq" aria-labelledby="faqH"><div class="wrap">
+  <p class="micro">FAQ</p><h2 id="faqH">Questions, answered.</h2>
+  <div id="faqList" style="margin-top:2rem;max-width:56rem"></div>
+</div></section>
+
+<section class="sec" id="contact" aria-labelledby="cH"><div class="wrap">
+  <p class="micro">Contact</p><h2 id="cH" style="font-size:clamp(2.2rem,1rem+6vw,6.5rem);max-width:14ch">Have something in mind? Let's make it happen.</h2>
+  <div class="hero__act" id="cLinks"></div>
+  <form class="form" id="form" novalidate>
+    <div class="f"><label for="fn">Full name</label><input id="fn" name="name" autocomplete="name" required></div>
+    <div class="f"><label for="fb">Business name</label><input id="fb" name="business" autocomplete="organization"></div>
+    <div class="f"><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" required></div>
+    <div class="f"><label for="fp">Phone number</label><input id="fp" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="f"><label for="fs">Service required</label><select id="fs" name="service" required></select></div>
+    <div class="f"><label for="fbud">Estimated budget (UGX)</label><input id="fbud" name="budget" inputmode="numeric" placeholder="Optional"></div>
+    <div class="f full"><label for="ft">Project timeline</label><select id="ft" name="timeline"><option value="">Not sure yet</option><option>As soon as possible</option><option>Within 1 month</option><option>1 to 3 months</option><option>3+ months</option></select></div>
+    <div class="f full"><label for="fd">Project description</label><textarea id="fd" name="description" rows="5" required></textarea></div>
+    <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="full"><button class="btn" type="submit" id="send">Send enquiry</button><div id="status" role="status" aria-live="polite"></div></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fcols">
+    <div><a class="nav__logo" href="#home" id="fLogo"></a><p id="fStmt" style="color:var(--grey);margin-top:1rem"></p></div>
+    <div><span class="micro">Navigate</span><ul id="fNav"></ul></div>
+    <div><span class="micro">Services</span><ul id="fSvc"></ul></div>
+    <div><span class="micro">Contact</span><ul id="fCon"></ul></div>
+  </div>
+  <p class="word" aria-hidden="true" id="fWord"></p>
+  <p style="font-size:.85rem;color:var(--grey)"><span id="year"></span> <a href="#privacy">Privacy policy</a> &middot; <a href="#terms">Terms</a></p>
+</div></footer>
+
+<a class="fab" id="fab" href="#contact">Contact</a>
+<dialog class="case" id="case" aria-labelledby="caseT"><div class="case__in" id="caseIn"></div></dialog>
+
+<script type="module">
+import {brand,colors,contact,nav,navCta,services,projects,filters,process,why,testimonials,team,pricing,pricingNote,faq,wa,formatPrice,TODO} from "./nexora.config.js";
+const $=(i)=>document.getElementById(i);
+const esc=(s)=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tbc=(v,alt="To be confirmed")=>v==null||v===TODO||(Array.isArray(v)&&(!v.length||v[0]===TODO))?null:v;
+const root=document.documentElement.style;
+for(const [k,v] of Object.entries({bg:colors.bg,bg2:colors.bg2,light:colors.light,white:colors.white,grey:colors.grey,muted:colors.muted,border:colors.border,"border-dark":colors.borderDark}))root.setProperty("--"+k,v);
+
+// brand + nav
+$("logo").textContent=$("fLogo").textContent=brand.name;$("bigword").textContent=$("fWord").textContent=brand.name;
+$("descriptor").textContent=brand.descriptor;$("headline").textContent=brand.headline;$("support").textContent=brand.support;
+$("heroCta").textContent=$("navCta").textContent=navCta;$("mLoc").textContent=contact.location;$("mDis").textContent=brand.discipline;
+$("fStmt").textContent=brand.statement;$("year").textContent="\u00A9 "+new Date().getFullYear()+" "+brand.fullName+".";
+$("links").innerHTML=nav.map(([l,h])=>`<a href="${h}">${l}</a>`).join("");
+$("sheet").innerHTML=nav.map(([l,h])=>`<a href="${h}">${l}</a>`).join("");
+const burger=$("burger"),sheet=$("sheet");
+const setMenu=(o)=>{sheet.dataset.open=o;burger.setAttribute("aria-expanded",o);burger.textContent=o?"Close":"Menu";document.body.style.overflow=o?"hidden":""};
+burger.onclick=()=>setMenu(sheet.dataset.open!=="true");sheet.onclick=(e)=>{if(e.target.closest("a"))setMenu(false)};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.dataset.open==="true"){setMenu(false);burger.focus()}});
+const links=[...document.querySelectorAll("#links a")];
+const secs=nav.map(([,h])=>document.querySelector(h)).filter(Boolean);
+const navIO=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});secs.forEach(s=>navIO.observe(s));
+
+// services
+$("svcList").innerHTML=services.map((s,i)=>{const d=tbc(s.deliverables);return `<details class="svc"><summary><span class="micro">${String(i+1).padStart(2,"0")}</span><h3>${esc(s.name)}</h3></summary>
+<div class="svc__body"><div><p>${esc(s.detail)}</p>${s.status==="verify"?`<span class="tag">Available by enquiry</span>`:""}<p style="margin-top:1rem"><a class="btn" href="#contact" data-svc="${esc(s.id)}">Enquire about this</a></p></div>
+<div><span class="micro">Deliverables</span>${d?`<ul>${d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p style="color:var(--grey)">To be confirmed</p>`}</div>
+<div><span class="micro">Suited to</span><ul>${s.clients.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></details>`}).join("");
+$("fSvc").innerHTML=services.map(s=>`<li>${esc(s.name)}</li>`).join("");
+$("fNav").innerHTML=nav.map(([l,h])=>`<li><a href="${h}">${l}</a></li>`).join("");
+
+// work
+const counts={client:0,concept:0,unverified:0};projects.forEach(p=>counts[p.kind]++);
+$("workNote").textContent=`${projects.length} entries: ${counts.unverified} real projects (client or demo status to be confirmed) and ${counts.concept} concept demonstrations with original working titles. Concepts are not client work.`;
+const label=p=>p.kind==="client"?"Client project":p.kind==="concept"?"Concept demonstration":"Classification to be confirmed";
+const pat=["s7","s5","s5","s7","s4","s4","s4","s12"];let active="all";
+function renderGrid(){const list=projects.filter(p=>active==="all"||p.tags.includes(active)||(active==="concept"&&p.kind==="concept"));
+$("grid").innerHTML=list.map((p,i)=>{const c=i===0?"feat":pat[(i-1)%pat.length];return `<button class="card ${i===0?"card--feat":"card--"+c}" data-slug="${p.slug}" aria-label="Open case study: ${esc(p.title)}">
+<div class="card__img">${p.images[0]?`<img src="${esc(p.images[0])}" alt="${esc(p.title)} website" loading="lazy">`:`<span>Screenshot slot: ${esc(p.title)}</span>`}</div>
+<div><span class="micro">${esc(p.industry)} / ${esc(p.type)} / ${label(p)}</span><h3>${esc(p.title)}</h3></div></button>`}).join("")||"<p>No projects in this category.</p>"}
+$("filters").innerHTML=filters.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k==="all"}" style="color:var(--bg);border-color:var(--border-dark)">${l}</button>`).join("");
+$("filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;active=b.dataset.k;[...$("filters").children].forEach(x=>{const on=x===b;x.setAttribute("aria-pressed",on);x.style.background=on?"var(--bg)":"transparent";x.style.color=on?"#fff":"var(--bg)"});renderGrid()};
+[...$("filters").children][0].style.cssText="background:var(--bg);color:#fff;border-color:var(--bg)";
+renderGrid();
+
+// case study
+const dlg=$("case");
+const field=(t,v)=>v?`<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`:`<div><dt>${t}</dt><dd style="color:var(--grey)">To be confirmed</dd></div>`;
+function openCase(slug,push=true){const p=projects.find(x=>x.slug===slug);if(!p)return;
+const feats=tbc(p.features),tech=tbc(p.tech);
+const msg=`Hello, I saw the ${p.title} project on your website and would like to discuss something similar.`;const w=wa(msg);
+$("caseIn").innerHTML=`<button class="btn btn--ghost xbtn" id="closeCase" style="background:var(--bg)">Close</button>
+<p class="micro">${esc(p.industry)} / ${esc(p.type)} / ${label(p)}</p><h2 id="caseT" style="margin:.5rem 0 1rem">${esc(p.title)}</h2>
+<div class="slots">${[0,1,2].map(i=>p.images[i]?`<img src="${esc(p.images[i])}" alt="${esc(p.title)} screenshot ${i+1}" loading="lazy">`:`<div class="slot"><b>Image slot ${i+1}</b><br>${["Desktop home page, 1600x1000 WebP","Mobile view, 780x1688 WebP","Key interior page or detail, 1600x1000 WebP"][i]}</div>`).join("")}</div>
+<dl>${field("Project overview",tbc(p.overview))}${field("Business challenge / design objective",tbc(p.objective))}${field("Creative direction",tbc(p.direction))}${field("Design approach",tbc(p.approach))}
+<div><dt>Features and functionality</dt><dd>${feats?`<ul>${feats.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<span style="color:var(--grey)">To be confirmed</span>`}</dd></div>
+${tech?`<div><dt>Technologies (verified)</dt><dd>${tech.map(esc).join(", ")}</dd></div>`:""}${p.outcome?field("Project outcome",p.outcome):""}</dl>
+<div class="hero__act">${p.url?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">Visit project</a>`:""}<a class="btn btn--ghost" href="#contact" data-close="1">Enquire about a similar project</a>${w?`<a class="btn btn--ghost" href="${esc(w)}" target="_blank" rel="noopener">WhatsApp</a>`:""}</div>`;
+if(!dlg.open)dlg.showModal();if(push)history.pushState(null,"","#work/"+slug);dlg.scrollTop=0}
+function closeCase(){if(dlg.open)dlg.close()}
+dlg.addEventListener("close",()=>{if(location.hash.startsWith("#work/"))history.replaceState(null,"","#work")});
+dlg.addEventListener("click",e=>{if(e.target.id==="closeCase")closeCase();if(e.target.closest("[data-close]"))closeCase()});
+$("grid").onclick=e=>{const c=e.target.closest(".card");if(c)openCase(c.dataset.slug)};
+const route=()=>{const m=location.hash.match(/^#work\/(.+)$/);m?openCase(m[1],false):closeCase()};
+addEventListener("hashchange",route);route();
+
+// process / why / testimonials / team / pricing / faq
+$("steps").innerHTML=process.map(([t,d],i)=>`<li data-r style="border-color:var(--border)"><b>${String(i+1).padStart(2,"0")}</b><h3>${t}</h3><p style="margin:0;color:var(--grey)">${d}</p></li>`).join("");
+$("whyList").innerHTML=why.map(([t,d])=>`<div data-r><h3>${t}</h3><p class="muted" style="margin-top:.5rem">${d}</p></div>`).join("");
+$("tList").innerHTML=testimonials.map(t=>`<figure class="panel" style="margin:0">${t.verified?"":`<span class="tag">Sample placeholder, not a real endorsement</span>`}<blockquote class="quote" style="margin:1rem 0">${esc(t.quote)}</blockquote><figcaption class="micro">${esc(t.name)}, ${esc(t.role)}, ${esc(t.business)} / ${esc(t.project)}</figcaption></figure>`).join("");
+$("teamList").innerHTML=team.map(m=>`<article class="panel" style="border-color:var(--border-dark)"><div class="slot" style="border-color:var(--border-dark);margin-bottom:1rem;color:#55524f">${m.portrait?`<img src="${esc(m.portrait)}" alt="${esc(m.name)}">`:"Portrait slot: 800x1000 grayscale WebP"}</div><h3>${m.name?esc(m.name):"Team member to be added"}</h3><p class="micro">${esc(m.role)}</p><p>${m.bio?esc(m.bio):"Biography and area of responsibility to be confirmed."}</p></article>`).join("");
+$("pNote").textContent=pricingNote;
+$("pList").innerHTML=pricing.map(p=>`<article class="panel"><h3>${esc(p.name)}</h3><p class="muted" style="color:var(--grey)">${esc(p.audience)}</p><div class="price">${formatPrice(p.price)}</div><p class="micro">Delivery: ${p.delivery?esc(p.delivery):"to be confirmed"}</p><a class="btn btn--ghost" href="#contact" data-svc="web">Enquire</a></article>`).join("");
+$("faqList").innerHTML=faq.map(([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p style="margin-top:.8rem" class="muted">${a?esc(a):"Answer to be confirmed. Please ask us directly."}</p></details>`).join("");
+
+// contact + whatsapp
+const fs=$("fs");fs.innerHTML=`<option value="">Select a service</option>`+services.map(s=>`<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("")+`<option value="Custom quotation">Custom quotation</option>`;
+document.addEventListener("click",e=>{const a=e.target.closest("[data-svc]");if(!a)return;const id=a.dataset.svc;const s=services.find(x=>x.id===id);fs.value=s?s.name:id==="custom"?"Custom quotation":""});
+const generic=wa("Hello Nexora, I'd like to discuss a project.");
+$("cLinks").innerHTML=[generic&&`<a class="btn" href="${esc(generic)}" target="_blank" rel="noopener">WhatsApp us</a>`,contact.email&&`<a class="btn btn--ghost" href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>`].filter(Boolean).join("")||`<p class="micro">WhatsApp and email details will appear here once added to the configuration.</p>`;
+$("fCon").innerHTML=[contact.location&&`<li>${esc(contact.location)}</li>`,contact.email&&`<li><a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li>`,generic&&`<li><a href="${esc(generic)}">WhatsApp</a></li>`,...Object.entries(contact.social).filter(([,v])=>v).map(([k,v])=>`<li><a href="${esc(v)}" rel="noopener">${k}</a></li>`)].filter(Boolean).join("");
+if(generic){const f=$("fab");f.href=generic;f.target="_blank";f.rel="noopener";f.textContent="WhatsApp"}
+
+const form=$("form"),status=$("status"),send=$("send");
+const rules={name:v=>v.trim().length>1||"Enter your full name.",email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||"Enter a valid email address.",service:v=>!!v||"Choose a service.",description:v=>v.trim().length>=10||"Describe your project in at least 10 characters."};
+function summary(d){return `Hello Nexora, my name is ${d.name}${d.business?` (${d.business})`:""}. Service: ${d.service}. Budget: ${d.budget||"not stated"}. Timeline: ${d.timeline||"not stated"}. ${d.description} Contact: ${d.email}${d.phone?", "+d.phone:""}.`}
+form.addEventListener("submit",async e=>{e.preventDefault();status.textContent="";form.querySelectorAll(".err").forEach(x=>x.remove());
+const d=Object.fromEntries(new FormData(form));let bad=null;
+for(const [k,fn] of Object.entries(rules)){const el=form.elements[k],r=fn(d[k]||"");el.removeAttribute("aria-invalid");if(r!==true){el.setAttribute("aria-invalid","true");const m=document.createElement("div");m.className="err";m.id="e-"+k;m.textContent=r;el.setAttribute("aria-describedby",m.id);el.parentNode.append(m);bad=bad||el}}
+if(bad){bad.focus();status.textContent="Please fix the highlighted fields.";return}
+if(d.website)return; // honeypot
+const text=summary(d),w=wa(text),mail=contact.email&&`mailto:${contact.email}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent(text)}`;
+if(!contact.endpoint){status.innerHTML=`<div class="panel"><b>Not sent yet.</b> This form isn't connected to a submission service, so nothing has been sent. Send it instead with:<div class="hero__act">${w?`<a class="btn" target="_blank" rel="noopener" href="${esc(w)}">WhatsApp</a>`:""}${mail?`<a class="btn btn--ghost" href="${esc(mail)}">Email</a>`:""}${!w&&!mail?`<span class="err">No WhatsApp number or email is configured yet.</span>`:""}</div></div>`;return}
+send.disabled=true;send.textContent="Sending...";
+try{const r=await fetch(contact.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});if(!r.ok)throw new Error(r.status);
+status.innerHTML=`<div class="panel"><b>Enquiry sent.</b> We'll reply to ${esc(d.email)}.${w?` <a href="${esc(w)}" target="_blank" rel="noopener">Follow up on WhatsApp</a>`:""}</div>`;form.reset()}
+catch{status.innerHTML=`<div class="panel"><b>Couldn't send your enquiry.</b> Please try again${w?` or <a href="${esc(w)}" target="_blank" rel="noopener">use WhatsApp</a>`:""}.</div>`}
+finally{send.disabled=false;send.textContent="Send enquiry"}});
+
+// motion
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;const rs=document.querySelectorAll("[data-r]");
+if(reduce||!("IntersectionObserver"in window))rs.forEach(x=>x.classList.add("in"));else{const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});rs.forEach(x=>io.observe(x))}
+if(!reduce){const fr=$("heroFrame");let t=false;addEventListener("scroll",()=>{if(t||scrollY>900)return;t=true;requestAnimationFrame(()=>{fr.style.transform=`translateY(${scrollY*.06}px)`;t=false})},{passive:true})}
+</script>
+<noscript><p style="padding:2rem">This preview needs JavaScript. The production build should be pre-rendered.</p></noscript>
+</body>
+</html>
